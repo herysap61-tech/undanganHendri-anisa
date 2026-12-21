@@ -1,0 +1,42 @@
+/* ===== Dasar & kartu ===== */
+body{background:#e9e1d6}
+#card{max-width:440px;margin:auto;position:relative;overflow:hidden;isolation:isolate;background:#faf7f2}
+.paper{position:absolute;inset:0;background:url(./assets/paper-bg.webp) repeat;background-size:440px;mix-blend-mode:multiply;opacity:.45;pointer-events:none;z-index:40}
+.deco{position:absolute;pointer-events:none;user-select:none}
+
+/* ===== Bingkai lengkung ===== */
+.arch{border:1px solid #9e7b66;border-radius:999px 999px 12px 12px;position:relative}
+.arch:before{content:"";position:absolute;inset:8px;border:1px solid #9e7b6666;border-radius:inherit}
+
+/* ===== Tombol & formulir ===== */
+.btn{background:#3d332a;color:#faf7f2;border-radius:999px;padding:.8rem 1.8rem;font-size:.85rem}
+.line{border:1px solid #9e7b66;border-radius:999px;padding:.6rem 1.4rem;font-size:.8rem;display:inline-block}
+.field{width:100%;background:transparent;border:0;border-bottom:1px solid #9e7b6688;padding:.7rem 0}
+:focus-visible{outline:2px solid #9e7b66;outline-offset:3px}
+
+/* ===== Bagian & judul ===== */
+section{padding:4rem 2rem;text-align:center;position:relative}
+h2{font:500 2.3rem/1.1 "Cormorant Garamond",serif}
+.div{width:78%;margin:.75rem auto 2rem}
+
+/* ===== Animasi angin ===== */
+.leaf{display:block;width:100%;will-change:transform}
+.leaf1{transform-origin:100% 48%;animation:angin 6.6s ease-in-out -2s infinite alternate}
+.leaf2{transform-origin:53% 0;animation:angin 5.2s ease-in-out -1s infinite alternate}
+#hero .leaf1{animation-duration:7s} section:last-of-type .leaf1{animation-duration:5.8s}
+.breeze{animation:napas 7s ease-in-out infinite alternate}
+@keyframes angin{from{rotate:-3deg}to{rotate:3.5deg}}
+@keyframes napas{from{translate:0 0}to{translate:0 -6px}}
+@media (prefers-reduced-motion:reduce){.leaf,.breeze{animation:none}}
+
+/* ===== Ornamen tidak menghalangi sentuhan ===== */
+img,.deco,.paper{pointer-events:none;user-select:none;-webkit-user-drag:none}
+
+/* ===== Hitung mundur ===== */
+.box{border:1px solid #9e7b66;border-radius:999px 999px 8px 8px;padding:1rem 0 .5rem;font-size:.75rem}
+
+/* ===== Tombol musik piringan ===== */
+#music{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:45;width:52px;height:52px;border-radius:50%;border:1px solid #9e7b66;background:#faf7f2;padding:4px}
+#music.hidden{display:none}
+#disc{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle,#faf7f2 0 7%,#9e7b66 8% 30%,transparent 31%),conic-gradient(#3d332a,#6b5b4c,#3d332a,#3d332a,#6b5b4c,#3d332a)}
+#music[aria-pressed="false"]{opacity:.65}
